@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iqoo Total Gaming - Pro Stats</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+color:white;
+text-align:center;
+}
+
+header{
+padding:20px;
+font-size:26px;
+font-weight:bold;
+letter-spacing:2px;
+background:#00000070;
+}
+
+.section{
+margin:20px;
+padding:20px;
+background:#00000060;
+border-radius:12px;
+}
+
+.player{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:10px;
+margin:10px 0;
+background:#ffffff10;
+border-radius:8px;
+}
+
+input{
+width:60px;
+padding:5px;
+border-radius:5px;
+border:none;
+text-align:center;
+}
+
+button{
+padding:8px 15px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+background:#00ffcc;
+font-weight:bold;
+}
+
+button:hover{
+background:#00ffaa;
+}
+
+.top{
+color:#00ff00;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>IQOO TOTAL GAMING - FREE FIRE MAX</header>
+
+<div class="section">
+<h2>🎮 Players Stats</h2>
+<div id="players"></div>
+</div>
+
+<div class="section">
+<h2>⚙ Admin Panel</h2>
+<div id="admin"></div>
+<button onclick="saveStats()">Save Stats</button>
+</div>
+
+<script>
+
+let players = [
+{name:"Shanky (Rusher)", kills:0},
+{name:"Delete (Supporter)", kills:0},
+{name:"Mafia (Sniper)", kills:0},
+{name:"Aztec (IGL & Nader)", kills:0}
+];
+
+if(localStorage.getItem("teamStats")){
+players = JSON.parse(localStorage.getItem("teamStats"));
+}
+
+function render(){
+players.sort((a,b)=>b.kills-a.kills);
+
+let playerHTML="";
+let adminHTML="";
+
+players.forEach((p,index)=>{
+playerHTML+=`
+<div class="player">
+<div>${index==0?'<span class="top">👑 TOP FRAGGER</span><br>':''}${p.name}</div>
+<div>${p.kills} Kills</div>
+</div>
+`;
+
+adminHTML+=`
+<div class="player">
+<div>${p.name}</div>
+<input type="number" value="${p.kills}" id="input${index}">
+</div>
+`;
+});
+
+document.getElementById("players").innerHTML=playerHTML;
+document.getElementById("admin").innerHTML=adminHTML;
+}
+
+function saveStats(){
+players.forEach((p,index)=>{
+p.kills=parseInt(document.getElementById("input"+index).value) || 0;
+});
+localStorage.setItem("teamStats",JSON.stringify(players));
+render();
+}
+
+render();
+
+</script>
+
+</body>
+</html>
